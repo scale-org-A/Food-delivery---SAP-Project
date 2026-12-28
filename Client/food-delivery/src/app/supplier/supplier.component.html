@@ -1,0 +1,64 @@
+<div class="supplier">
+  <h1>Delivery Dashboard</h1>
+  <!-- Debug button only visible in development -->
+  <button *ngIf="isDevelopment" class="debug-button" (click)="debugAuth()">Debug Authorization</button>
+  <div class="dashboard">
+    <div class="section">
+      <h2>New Orders</h2>
+      <app-loading-spinner *ngIf="loading.newOrders"></app-loading-spinner>
+      <div *ngIf="error.newOrders" class="error-message">{{ error.newOrders }}</div>
+      <div *ngIf="!loading.newOrders && newOrders.length === 0" class="no-orders">No new orders available.</div>
+      
+      <div *ngFor="let order of newOrders" class="order">
+        <div class="order-status">
+          <a [routerLink]="['/supplier/orders', order.id]">
+            <span>Order #{{ order.id }} - {{ getOrderSummary(order) }}</span>
+          </a>
+          <button class="btn accept-btn" (click)="acceptOrder(order.id.toString())">Accept</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Active Orders</h2>
+      <app-loading-spinner *ngIf="loading.activeOrders"></app-loading-spinner>
+      <div *ngIf="error.activeOrders" class="error-message">{{ error.activeOrders }}</div>
+      <div *ngIf="!loading.activeOrders && activeOrders.length === 0" class="no-orders">No active orders.</div>
+      
+      <div *ngFor="let order of activeOrders" class="order">
+        <div class="order-status">
+          <a [routerLink]="['/supplier/orders', order.id]">
+            <span>Order #{{ order.id }} - {{ getOrderSummary(order) }}</span>
+          </a>
+          <select 
+            [ngModel]="order.status" 
+            (ngModelChange)="updateOrderStatus(order.id.toString(), $event)"
+            class="status-select">
+            <option [value]="OrderStatus.CONFIRMED">Confirmed</option>
+            <option [value]="OrderStatus.PREPARING">Preparing</option>
+            <option [value]="OrderStatus.READY">Ready for Pickup</option>
+            <option [value]="OrderStatus.OUT_FOR_DELIVERY">Out for Delivery</option>
+            <option [value]="OrderStatus.DELIVERED">Delivered</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Completed Orders</h2>
+      <app-loading-spinner *ngIf="loading.completedOrders"></app-loading-spinner>
+      <div *ngIf="error.completedOrders" class="error-message">{{ error.completedOrders }}</div>
+      <div *ngIf="!loading.completedOrders && completedOrders.length === 0" class="no-orders">No completed orders.</div>
+      
+      <div *ngFor="let order of completedOrders" class="order">
+        <a [routerLink]="['/supplier/orders', order.id]">
+          <span>Order #{{ order.id }} - {{ getOrderSummary(order) }}</span>
+        </a>
+      </div>
+      
+      <div *ngIf="completedOrders.length > 0" class="bonus">
+        Bonus for {{ completedOrders.length }} completed orders today: {{ calculateBonus(completedOrders.length) }} BGN
+      </div>
+    </div>
+  </div>
+</div>

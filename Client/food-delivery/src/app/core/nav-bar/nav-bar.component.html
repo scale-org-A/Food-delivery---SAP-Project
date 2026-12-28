@@ -1,0 +1,49 @@
+<nav>
+    <ul>
+        
+        @if(isLoggedIn && isCustomer()){
+        <li><a routerLink="/catalog">Catalog</a></li>
+        }
+        <!-- Only visible when logged in as a restaurant owner or driver -->
+        @if (isLoggedIn &&  isDriver()) {
+            <li><a routerLink="/supplier">Dashboard</a></li>
+        }
+        
+        <!-- Only visible when logged in as an admin -->
+        @if (isLoggedIn && isAdmin()) {
+            <li><a routerLink="/catalog">Catalog</a></li>
+            <li><a routerLink="/admin/create-restaurant">Create Restaurant</a></li>
+        }
+        
+        <!-- Only visible when logged in as a restaurant owner -->
+        @if (isLoggedIn && isRestaurant()) {
+            <li><a routerLink="/restaurants">Dashboard</a></li>
+        }
+        
+        <!-- Authentication links -->
+        @if (!isLoggedIn) {
+            <li><a routerLink="/home">Home</a></li>
+            <li><a routerLink="/login">Login</a></li>
+            <li><a routerLink="/register">Register</a></li>
+        }
+        
+        <!-- Only visible when logged in (any role) -->
+        @if (isLoggedIn) {
+            <li><a routerLink="/profile">Profile</a></li>
+            <li><a href="javascript:void(0)" (click)="logout()">Logout</a></li>
+        }
+        
+        <!-- Cart icon with basket icon (always visible but only functional for customers) -->
+        <li class="cart-icon">
+            <a routerLink="{{ isLoggedIn && isCustomer() ? '/shopCart' : '/login' }}">
+                <i class="fa-solid fa-basket-shopping"></i>
+                @if (isLoggedIn && isCustomer() && cartItemsCount > 0) {
+                    <span class="cart-badge">{{cartItemsCount}}</span>
+                }
+            </a>
+        </li>
+        
+        <!-- Search icon always at the end -->
+        <li class="search-icon"><a routerLink="/search"><i class="fa-solid fa-magnifying-glass"></i></a></li>
+    </ul>
+</nav>

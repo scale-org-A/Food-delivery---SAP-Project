@@ -1,0 +1,184 @@
+fieldset{
+    width: 15cm;
+    min-height: 22.5cm;
+    margin: auto;
+    margin-top: 1cm;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    padding: 2em;
+    max-width: 50ch;
+    margin-bottom:1cm ;
+    background-color: #FFDBDB;
+    border: solid 2px white;
+}
+
+h2{
+    padding-bottom: 20px;
+    color: rgb(59, 4, 4);
+    
+}
+
+input{
+        display: block;
+        width: 100%;
+        padding: 0.5em 0.8em;
+        border: 2px solid #ccc;
+        outline: none;
+}
+
+label{
+    font-weight: bold;
+    color: rgb(59, 4, 4);
+}
+
+.field{
+    padding-bottom: 1.5em;
+}
+
+#submit{
+    background-color: rgb(59, 4, 4);
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    height: 45px;
+    font-size: large;
+    width: 100%;
+    cursor: pointer;
+}
+
+#submit:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+label i{
+    padding-right: 5px;
+}
+
+legend{
+    color: red;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+a{
+    text-decoration: none;
+    color: rgb(59, 4, 4);
+}
+
+ul{
+    list-style: none;
+    display: flex;
+}
+p{
+    color: rgb(59, 4, 4);
+}
+
+a i{
+    font-size: 20px;
+    padding-right: 10px;
+}
+ul{
+    margin-left: 200px;
+}
+.socialRegister{
+text-align: center;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+
+.center{
+    text-align: center;
+}
+
+
+.gender-options {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    width: 160px;
+    gap: 10px;
+
+  }
+
+  .gender-options input {
+    width: 80px;
+  }
+
+.error-message {
+    background-color: #ffeeee;
+    color: #cc0000;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ffcccc;
+}
+
+.success-message {
+    background-color: #eeffee;
+    color: #006600;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ccffcc;
+}
+
+.is-invalid {
+    border-color: #cc0000 !important;
+}
+
+/* Password Strength Styles */
+.password-strength {
+    margin-top: 8px;
+    margin-bottom: 12px;
+}
+
+.strength-meter {
+    height: 6px;
+    background-color: #e9ecef;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.strength-bar {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.5s ease, background-color 0.5s ease;
+}
+
+.strength-text {
+    font-size: 12px;
+    font-weight: 500;
+    text-align: right;
+}
+
+.password-criteria {
+    margin-top: 8px;
+    margin-bottom: 12px;
+    font-size: 12px;
+}
+
+.criterion {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2px;
+    color: #6c757d;
+}
+
+.criterion i {
+    margin-right: 6px;
+    font-size: 14px;
+}
+
+.criterion i.fa-times {
+    color: #dc3545;
+}
+
+.criterion i.fa-check {
+    color: #28a745;
+}
+
+.criterion.met {
+    color: #495057;
+    font-weight: 500;
+}

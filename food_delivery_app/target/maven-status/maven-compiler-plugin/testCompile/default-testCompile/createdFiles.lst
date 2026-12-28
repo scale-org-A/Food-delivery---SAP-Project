@@ -1,0 +1,14 @@
+com\example\food_delivery_app\controller\HomeControllerTest.class
+com\example\food_delivery_app\controller\RestaurantControllerTest.class
+com\example\food_delivery_app\controller\UserControllerTest.class
+com\example\food_delivery_app\repository\RestaurantRepositoryTest.class
+com\example\food_delivery_app\controller\AdminFoodControllerTest.class
+com\example\food_delivery_app\service\MenuServiceImplTest.class
+com\example\food_delivery_app\controller\FoodControllerTest.class
+com\example\food_delivery_app\controller\MenuControllerTest.class
+com\example\food_delivery_app\repository\CartRepositoryTest.class
+com\example\food_delivery_app\controller\AuthControllerTest.class
+com\example\food_delivery_app\service\FoodServiceImplTest.class
+com\example\food_delivery_app\service\AuthenticationServiceTest.class
+com\example\food_delivery_app\service\CustomerUserDetailsServiceTest.class
+com\example\food_delivery_app\config\TestConfig.class
